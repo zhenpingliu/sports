@@ -1,0 +1,116 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索运动、活动..." />
+    <view class="search-icon">🔍</view>
+  </view>
+
+  <!-- 状态筛选 -->
+  <view class="status-tabs">
+    <view 
+      class="status-tab {{statusFilter === 0 ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="0"
+    >招募中</view>
+    <view 
+      class="status-tab {{statusFilter === 1 ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="1"
+    >进行中</view>
+    <view 
+      class="status-tab {{statusFilter === 2 ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="2"
+    >已结束</view>
+  </view>
+
+  <!-- 运动类型筛选 -->
+  <scroll-view class="sport-filters" scroll-x>
+    <view class="filter-list">
+      <view 
+        class="filter-item {{currentFilter === 'all' ? 'active' : ''}}"
+        bindtap="filterBySport"
+        data-sport="all"
+      >全部</view>
+      <view 
+        wx:for="{{sportsTypes}}" 
+        wx:key="value"
+        class="filter-item {{currentFilter === item.value ? 'active' : ''}}"
+        bindtap="filterBySport"
+        data-sport="{{item.value}}"
+        style="{{currentFilter === item.value ? 'background:' + item.color + ';color:#fff;border-color:' + item.color : ''}}"
+      >
+        <text>{{item.icon}}</text>
+        <text>{{item.value}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 活动列表 -->
+  <view class="activities-list">
+    <view 
+      wx:for="{{activities}}" 
+      wx:key="id"
+      class="activity-item"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="activity-cover" style="background-color: {{item.sportInfo.color}}20;">
+        <text>{{item.sportInfo.icon}}</text>
+      </view>
+      
+      <view class="activity-main">
+        <view class="activity-header">
+          <view class="activity-status {{item.status === 0 ? 'recruiting' : item.status === 1 ? 'ongoing' : ''}}">
+            {{item.status === 0 ? '招募中' : item.status === 1 ? '进行中' : '已结束'}}
+          </view>
+          <text class="activity-title">{{item.title}}</text>
+        </view>
+        
+        <view class="activity-info-row">
+          <view class="info-item">
+            <text class="info-icon">📅</text>
+            <text>{{item.startDate}} {{item.startHour}}</text>
+          </view>
+          <view class="info-item" wx:if="{{item.distanceText}}">
+            <text class="info-icon">📍</text>
+            <text>{{item.distanceText}}</text>
+          </view>
+        </view>
+        
+        <view class="activity-info-row">
+          <view class="info-item">
+            <text class="info-icon">📝</text>
+            <text>{{item.location_name || '地点待定'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-icon">👥</text>
+            <text>{{item.participant_count || 0}}/{{item.max_participants}}人</text>
+          </view>
+        </view>
+        
+        <view class="activity-footer">
+          <view class="creator-info">
+            <image class="creator-avatar" src="{{item.creator_avatar}}" mode="aspectFill"/>
+            <text class="creator-name">{{item.creator_name}}</text>
+          </view>
+          <text class="duration-text">{{item.duration || 120}}分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && activities.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && activities.length === 0}}">
+      <image src="/assets/images/empty.png" mode="aspectFit"/>
+      <text>暂无相关活动</text>
+    </view>
+  </view>
+</view>

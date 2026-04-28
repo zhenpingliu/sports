@@ -1,0 +1,202 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+}
+
+/* 用户详情 */
+.user-detail {
+  padding: 32rpx;
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.detail-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 80rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 24rpx;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+}
+
+.detail-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FFE66D;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.detail-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #A0A0A0;
+  margin-bottom: 16rpx;
+}
+
+.detail-value {
+  font-size: 32rpx;
+  color: #2D3436;
+}
+
+.sports-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.sport-tag {
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #FFF5F0, #FFF0E8);
+  color: #FF6B35;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+}
+
+.skill-level {
+  display: flex;
+  gap: 8rpx;
+}
+
+.star {
+  font-size: 40rpx;
+  color: #E0E0E0;
+}
+
+.star.active {
+  color: #FFD700;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 48rpx;
+}
+
+.btn-chat, .btn-invite {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-chat {
+  background: #fff;
+  color: #FF6B35;
+  border: 2rpx solid #FF6B35;
+}
+
+.btn-invite {
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.4);
+}
+
+/* 用户列表 */
+.users-list {
+  padding: 24rpx;
+}
+
+.loading, .empty-state {
+  padding: 100rpx;
+  text-align: center;
+  color: #636E72;
+}
+
+.users-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  margin-right: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2D3436;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.user-sports {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.mini-tag {
+  padding: 4rpx 12rpx;
+  background: #F7F9FC;
+  color: #636E72;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.match-score {
+  font-size: 26rpx;
+  color: #FF6B35;
+  font-weight: bold;
+}
+
+.distance {
+  font-size: 24rpx;
+  color: #A0A0A0;
+}

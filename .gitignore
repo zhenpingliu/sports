@@ -1,13 +1,34 @@
+# 依赖
+node_modules/
+.pnpm-store/
 
-.idea/
-*.class
-*.java~
-.history/
-*.swp
-.pytest_cache/
-__pycache__/
-.scratch
-*.beam
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 微信开发者工具
+.wechat/
+*.wechat
+
+# 构建产物
+dist/
+build/
+
+# 日志
+*.log
+npm-debug.log*
+
+# 系统文件
 .DS_Store
-venv/
-generated/
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 临时文件
+*.tmp
+.cache/

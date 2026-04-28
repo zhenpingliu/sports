@@ -1,0 +1,17 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "SportPal",
+  "description": "运动伙伴 - 让运动不再孤单",
+  "appid": "YOUR_APPID",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.25.0",
+  "srcMiniprogramRoot": "miniprogram/"
+}

@@ -1,0 +1,112 @@
+<view class="page">
+  <!-- 顶部欢迎 -->
+  <view class="header">
+    <view class="greeting">
+      <text class="greeting-text">你好，{{userInfo.nickname || '运动达人'}}</text>
+      <text class="greeting-sub">找到志同道合的运动伙伴</text>
+    </view>
+    <image class="avatar" src="{{userInfo.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill"/>
+  </view>
+
+  <!-- 运动类型选择 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">选择你的运动</text>
+    </view>
+    <scroll-view class="sports-scroll" scroll-x>
+      <view class="sports-grid">
+        <view 
+          wx:for="{{sportsTypes}}" 
+          wx:key="value"
+          class="sport-item {{currentSport === item.value ? 'active' : ''}}"
+          bindtap="selectSport"
+          data-sport="{{item.value}}"
+        >
+          <view class="sport-icon" style="background-color: {{item.color}}20;">
+            <text>{{item.icon}}</text>
+          </view>
+          <text class="sport-name">{{item.value}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 附近活动 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">附近活动</text>
+      <text class="section-more" bindtap="viewMoreActivities">查看更多 ></text>
+    </view>
+    
+    <view wx:if="{{nearbyActivities.length === 0}}" class="empty-state">
+      <text>暂无附近活动，快去发起一个吧！</text>
+    </view>
+    
+    <view wx:else class="activities-list">
+      <view 
+        wx:for="{{nearbyActivities}}" 
+        wx:key="id"
+        class="activity-card"
+        bindtap="goToActivity"
+        data-id="{{item.id}}"
+      >
+        <view class="activity-left">
+          <view class="activity-icon" style="background-color: {{item.sportInfo.color}}20;">
+            <text>{{item.sportInfo.icon}}</text>
+          </view>
+        </view>
+        <view class="activity-content">
+          <view class="activity-title">{{item.title}}</view>
+          <view class="activity-info">
+            <text class="info-item">{{item.startTime}}</text>
+            <text class="info-dot">·</text>
+            <text class="info-item">{{item.location_name}}</text>
+          </view>
+          <view class="activity-meta">
+            <text class="distance-tag" wx:if="{{item.distanceText}}">{{item.distanceText}}</text>
+            <text class="participants-tag">{{item.participant_count || 0}}/{{item.max_participants}}人</text>
+          </view>
+        </view>
+        <view class="activity-status {{item.status === 0 ? 'recruiting' : ''}}">
+          {{item.status === 0 ? '招募中' : item.status === 1 ? '进行中' : '已结束'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 匹配用户 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">运动伙伴</text>
+      <text class="section-more" bindtap="viewMoreMatches">查看更多 ></text>
+    </view>
+    
+    <view wx:if="{{matchedUsers.length === 0}}" class="empty-state">
+      <text>暂无匹配用户</text>
+    </view>
+    
+    <scroll-view class="users-scroll" scroll-x>
+      <view class="users-row">
+        <view 
+          wx:for="{{matchedUsers}}" 
+          wx:key="id"
+          class="user-card"
+          bindtap="goToUserDetail"
+          data-id="{{item.id}}"
+        >
+          <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+          <view class="user-name">{{item.nickname}}</view>
+          <view class="user-sports">
+            <text wx:for="{{item.sports_prefs.slice(0, 2)}}" wx:for-item="sport" wx:key="sport" class="sport-tag">
+              {{sport}}
+            </text>
+          </view>
+          <view class="user-meta">
+            <text class="match-score">{{item.match_score}}%匹配</text>
+            <text class="user-distance" wx:if="{{item.distanceText}}">{{item.distanceText}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

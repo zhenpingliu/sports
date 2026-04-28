@@ -1,0 +1,171 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+}
+
+/* 用户信息卡片 */
+.profile-card {
+  position: relative;
+  margin: 32rpx;
+}
+
+.profile-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 24rpx;
+}
+
+.profile-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 48rpx 32rpx 32rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 6rpx solid #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  margin-right: 24rpx;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #2D3436;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.sport-tag {
+  padding: 6rpx 14rpx;
+  background: linear-gradient(135deg, #FFF5F0, #FFF0E8);
+  color: #FF6B35;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.edit-hint {
+  font-size: 24rpx;
+  color: #A0A0A0;
+}
+
+.edit-icon {
+  font-size: 36rpx;
+  opacity: 0.5;
+}
+
+/* 统计数据 */
+.stats-card {
+  display: flex;
+  align-items: center;
+  margin: 0 32rpx 32rpx;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #636E72;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #E0E0E0;
+}
+
+/* 菜单列表 */
+.menu-list {
+  margin: 0 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2D3436;
+  margin-bottom: 6rpx;
+}
+
+.menu-subtitle {
+  font-size: 24rpx;
+  color: #A0A0A0;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #D0D0D0;
+}
+
+/* 版本信息 */
+.version-info {
+  text-align: center;
+  padding: 48rpx;
+  font-size: 22rpx;
+  color: #D0D0D0;
+}

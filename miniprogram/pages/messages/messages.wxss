@@ -1,0 +1,147 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+}
+
+.loading {
+  padding: 100rpx;
+  text-align: center;
+  color: #636E72;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 60rpx;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.5;
+}
+
+.empty-state text {
+  color: #636E72;
+  font-size: 28rpx;
+}
+
+.empty-sub {
+  font-size: 24rpx;
+  margin-top: 12rpx;
+  color: #A0A0A0;
+}
+
+.chat-list {
+  padding: 24rpx;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.chat-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.chat-avatar image {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+}
+
+.chat-avatar text {
+  font-size: 48rpx;
+  color: #fff;
+}
+
+.chat-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.chat-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2D3436;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-time {
+  font-size: 22rpx;
+  color: #A0A0A0;
+  flex-shrink: 0;
+}
+
+.chat-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview-text {
+  font-size: 26rpx;
+  color: #636E72;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.unread-badge {
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 10rpx;
+  background: #E74C3C;
+  border-radius: 18rpx;
+  font-size: 22rpx;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.chat-type-tag {
+  padding: 6rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.chat-type-tag.activity {
+  background: #E8F5E9;
+  color: #00B894;
+}
+
+.chat-type-tag.private {
+  background: #FFF3E0;
+  color: #FF6B35;
+}

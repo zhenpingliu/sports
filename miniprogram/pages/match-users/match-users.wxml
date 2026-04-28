@@ -1,0 +1,76 @@
+<view class="page">
+  <!-- 用户详情模式 -->
+  <view wx:if="{{currentUser}}" class="user-detail">
+    <view class="detail-header">
+      <image class="detail-avatar" src="{{currentUser.avatar}}" mode="aspectFill"/>
+      <view class="detail-name">{{currentUser.nickname}}</view>
+      <view class="detail-score">
+        <text class="score-value">{{currentUser.match_score || 80}}%</text>
+        <text class="score-label">运动匹配度</text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="detail-label">运动偏好</view>
+      <view class="sports-tags">
+        <text wx:for="{{currentUser.sports_prefs}}" wx:for-item="sport" wx:key="sport" class="sport-tag">
+          {{sport}}
+        </text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="detail-label">技能等级</view>
+      <view class="skill-level">
+        <text wx:for="{{5}}" wx:key="*this" class="star {{item <= currentUser.skill_level ? 'active' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="detail-label">距离</view>
+      <text class="detail-value">{{formatDistance(currentUser.distance) || '未知'}}</text>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-chat" bindtap="startChat">
+        <text>💬 发起聊天</text>
+      </button>
+      <button class="btn-invite" bindtap="inviteToActivity">
+        <text>🤝 邀请运动</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 用户列表模式 -->
+  <view wx:else class="users-list">
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    
+    <view wx:elif="{{users.length === 0}}" class="empty-state">
+      <text>暂无匹配用户</text>
+    </view>
+
+    <view wx:else class="users-grid">
+      <view 
+        wx:for="{{users}}" 
+        wx:key="id"
+        class="user-card"
+        bindtap="loadUserDetail"
+        data-id="{{item.id}}"
+      >
+        <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+        <view class="user-info">
+          <text class="user-name">{{item.nickname}}</text>
+          <view class="user-sports">
+            <text wx:for="{{item.sports_prefs.slice(0, 2)}}" wx:for-item="sport" wx:key="sport" class="mini-tag">
+              {{sport}}
+            </text>
+          </view>
+          <view class="user-meta">
+            <text class="match-score">{{item.match_score || 80}}%</text>
+            <text class="distance">{{formatDistance(item.distance)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

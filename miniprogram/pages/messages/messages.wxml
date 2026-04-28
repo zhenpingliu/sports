@@ -1,0 +1,43 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{chats.length === 0}}" class="empty-state">
+    <image src="/assets/images/empty-chat.png" mode="aspectFit"/>
+    <text>暂无消息</text>
+    <text class="empty-sub">参加活动后可以在群聊中交流</text>
+  </view>
+
+  <view wx:else class="chat-list">
+    <view 
+      wx:for="{{chats}}" 
+      wx:key="chat_id"
+      class="chat-item"
+      bindtap="goToChat"
+      data-id="{{item.chat_id}}"
+    >
+      <view class="chat-avatar">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill"/>
+        <text wx:else>{{item.type === 'activity' ? '👥' : '💬'}}</text>
+      </view>
+
+      <view class="chat-content">
+        <view class="chat-header">
+          <text class="chat-title">{{item.title}}</text>
+          <text class="chat-time">{{formatTime(item.last_message_time)}}</text>
+        </view>
+        <view class="chat-preview">
+          <text class="preview-text">{{item.last_message || '暂无消息'}}</text>
+          <view class="unread-badge" wx:if="{{item.unread_count > 0}}">
+            {{item.unread_count > 99 ? '99+' : item.unread_count}}
+          </view>
+        </view>
+      </view>
+
+      <view class="chat-type-tag {{item.type}}">
+        {{item.type === 'activity' ? '活动群聊' : '私聊'}}
+      </view>
+    </view>
+  </view>
+</view>

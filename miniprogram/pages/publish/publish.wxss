@@ -1,0 +1,188 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 表单区块 */
+.form-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2D3436;
+  margin-bottom: 20rpx;
+}
+
+.required {
+  color: #E74C3C;
+}
+
+.form-input {
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.form-input.error {
+  border: 2rpx solid #E74C3C;
+}
+
+.error-text {
+  color: #E74C3C;
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+/* 运动类型选择 */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.sport-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 12rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.sport-option.selected {
+  transform: scale(1.02);
+}
+
+.sport-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.sport-name {
+  font-size: 22rpx;
+  color: #636E72;
+}
+
+/* 日期时间选择 */
+.datetime-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.date-picker, .time-picker {
+  flex: 1;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #A0A0A0;
+}
+
+/* 选项按钮 */
+.options-row {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  padding: 16rpx 28rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #636E72;
+  border: 2rpx solid transparent;
+}
+
+.option-btn.selected {
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  color: #fff;
+}
+
+/* 地点选择 */
+.location-picker {
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.location-icon {
+  font-size: 32rpx;
+}
+
+.location-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #636E72;
+}
+
+/* 文本域 */
+.form-textarea {
+  width: 100%;
+  height: 200rpx;
+  padding: 24rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.char-count {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: #A0A0A0;
+  margin-top: 12rpx;
+}
+
+/* 提交按钮 */
+.submit-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.4);
+}
+
+.submit-icon {
+  margin-right: 12rpx;
+  font-size: 36rpx;
+}

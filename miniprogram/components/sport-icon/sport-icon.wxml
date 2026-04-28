@@ -1,0 +1,6 @@
+<!-- 运动类型图标 -->
+<template name="sport-icon">
+  <view class="sport-icon {{size}}" style="background-color: {{color}}20;">
+    <text>{{icon}}</text>
+  </view>
+</template>

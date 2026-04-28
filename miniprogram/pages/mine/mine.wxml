@@ -1,0 +1,71 @@
+<view class="page">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="profile-bg"></view>
+    <view class="profile-content" bindtap="goToProfile">
+      <image 
+        class="profile-avatar" 
+        src="{{userInfo.avatar || '/assets/icons/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <view class="profile-info">
+        <text class="profile-name">{{userInfo.nickname || '点击登录'}}</text>
+        <view class="profile-tags">
+          <text 
+            wx:for="{{userInfo.sports_prefs || []}}" 
+            wx:for-item="sport" 
+            wx:key="sport"
+            class="sport-tag"
+          >{{sport}}</text>
+          <text wx:if="{{!userInfo.sports_prefs || userInfo.sports_prefs.length === 0}}" class="edit-hint">
+            点击完善资料
+          </text>
+        </view>
+      </view>
+      <text class="edit-icon">✏️</text>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.total_count || 0}}</text>
+      <text class="stat-label">运动次数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.total_duration || 0}}</text>
+      <text class="stat-label">累计分钟</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.sport_types || 0}}</text>
+      <text class="stat-label">运动种类</text>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <view 
+      wx:for="{{menuItems}}" 
+      wx:key="id"
+      class="menu-item"
+      bindtap="goToPage"
+      data-id="{{item.id}}"
+    >
+      <view class="menu-left">
+        <text class="menu-icon">{{item.icon}}</text>
+        <view class="menu-text">
+          <text class="menu-title">{{item.title}}</text>
+          <text class="menu-subtitle">{{item.subtitle}}</text>
+        </view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>V1.0.0</text>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "name": "sportpal",
+  "version": "1.0.0",
+  "description": "SportPal - 运动伙伴微信小程序",
+  "main": "miniprogram/app.js",
+  "scripts": {
+    "dev": "miniprogram-dev",
+    "build": "miniprogram-build"
+  },
+  "keywords": ["wechat", "miniprogram", "sports", "social"],
+  "author": "SportPal Team"
+}

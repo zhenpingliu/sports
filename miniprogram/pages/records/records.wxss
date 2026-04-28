@@ -1,0 +1,132 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+}
+
+/* 统计数据 */
+.stats-card {
+  display: flex;
+  align-items: center;
+  margin: 32rpx;
+  padding: 40rpx 32rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 53, 0.3);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 记录列表 */
+.records-list {
+  padding: 0 32rpx;
+}
+
+.loading, .empty-state {
+  text-align: center;
+  padding: 100rpx;
+  color: #636E72;
+}
+
+.empty-sub {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #A0A0A0;
+}
+
+.record-item {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.record-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.record-icon text {
+  font-size: 40rpx;
+}
+
+.record-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.record-type {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2D3436;
+}
+
+.record-date {
+  font-size: 24rpx;
+  color: #A0A0A0;
+}
+
+.record-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.duration {
+  font-size: 26rpx;
+  color: #FF6B35;
+  font-weight: bold;
+}
+
+.activity-link {
+  font-size: 24rpx;
+  color: #636E72;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-notes {
+  font-size: 24rpx;
+  color: #A0A0A0;
+  display: block;
+}

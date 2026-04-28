@@ -1,9 +1,81 @@
-# 程序语言示例（包含多种语言）
+# SportPal - 运动伙伴
 
-Cloud Studio 的编辑器支持多种程序语言开发，比如 Java、Python、JavaScript、C++、Go 等等。其中，基于 `AllInOne` 模版创建的工作空间，默认预置了多种语言的运行时环境，开箱即用。如果您需要多种语言开发环境，推荐选择 `AllInOne` 模版。如果当前环境没有您需要的语言运行时环境，您也可以自己手动安装。
+一款帮助运动爱好者找到志同道合伙伴的微信小程序应用。
 
-当前项目是一个包含多种程序语言示例的代码模板，使用该模板，您可以快速体验 Cloud Studio 提供的代码编辑器的能力，比如语法高亮、代码提示、代码调试与运行等等。
+## 功能特点
 
-可前往.vscode文件夹修改preview.yml文件，更改运行按钮的执行命令，从而查看不同语言的运行效果。
+- 🏀 **运动匹配** - 根据运动类型找到附近志同道合的运动伙伴
+- 📅 **活动预约** - 发布和参与各类运动活动
+- 💬 **即时通讯** - 活动群聊和私聊功能
+- 📍 **位置服务** - 查看附近活动和场地
+- 📊 **运动记录** - 记录运动历史和统计数据
 
-如果您需要开发自己的业务项目，删除掉当前项目代码，重新初始化一个业务项目脚手架即可。
+## 技术栈
+
+### 前端
+- 微信小程序原生开发
+- TDesign 组件库
+
+### 后端
+- Node.js + Express
+- MySQL 数据库
+- JWT 认证
+
+## 项目结构
+
+```
+├── miniprogram/          # 微信小程序前端
+│   ├── pages/           # 页面目录
+│   ├── components/      # 组件目录
+│   └── assets/          # 静态资源
+│
+├── backend/             # 后端服务
+│   ├── src/             # 源代码
+│   └── database/        # 数据库脚本
+│
+└── SPEC.md              # 产品规范文档
+```
+
+## 快速开始
+
+### 1. 初始化数据库
+
+```bash
+cd backend/database
+mysql -u root -p < init.sql
+```
+
+### 2. 配置后端
+
+```bash
+cd backend
+cp .env.example .env
+# 编辑 .env 配置数据库连接
+```
+
+### 3. 安装依赖并启动后端
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+### 4. 打开微信开发者工具
+
+1. 下载并安装 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
+2. 创建新项目，选择 `miniprogram` 目录
+3. 在 `project.config.json` 中配置你的 AppID
+4. 编译运行
+
+## 界面预览
+
+应用采用活力橙色为主色调，配合现代简约的设计风格，界面友好美观。
+
+## API 接口
+
+详细接口文档请查看 [SPEC.md](./SPEC.md)
+
+## License
+
+MIT

@@ -1,0 +1,123 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F7F9FC;
+}
+
+/* 消息列表 */
+.message-list {
+  flex: 1;
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+}
+
+.empty-messages {
+  text-align: center;
+  padding: 200rpx 60rpx;
+  color: #A0A0A0;
+  font-size: 28rpx;
+}
+
+.message-item {
+  display: flex;
+  margin-bottom: 32rpx;
+}
+
+.message-item.mine {
+  flex-direction: row-reverse;
+}
+
+.message-item.other {
+  flex-direction: row;
+}
+
+.message-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.message-item.mine .message-avatar {
+  margin-right: 0;
+  margin-left: 16rpx;
+}
+
+.message-content {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-item.mine .message-content {
+  align-items: flex-end;
+}
+
+.message-bubble {
+  padding: 20rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.message-item.mine .message-bubble {
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  color: #fff;
+  border-bottom-right-radius: 8rpx;
+}
+
+.message-item.other .message-bubble {
+  background: #fff;
+  color: #2D3436;
+  border-bottom-left-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.message-time {
+  font-size: 20rpx;
+  color: #A0A0A0;
+  margin-top: 8rpx;
+}
+
+/* 输入栏 */
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.message-input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #F7F9FC;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  width: 120rpx;
+  height: 72rpx;
+  margin-left: 16rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 36rpx;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-btn::after {
+  border: none;
+}

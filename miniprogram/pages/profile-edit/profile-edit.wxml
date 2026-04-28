@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- 头像 -->
+  <view class="avatar-section">
+    <view class="avatar-wrapper" bindtap="chooseAvatar">
+      <image 
+        class="avatar-img" 
+        src="{{formData.avatar || '/assets/icons/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <view class="avatar-overlay">
+        <text>更换</text>
+      </view>
+    </view>
+    <text class="avatar-hint">点击更换头像</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input 
+        class="form-input"
+        value="{{formData.nickname}}"
+        placeholder="输入昵称"
+        data-field="nickname"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <view class="gender-options">
+        <view 
+          class="gender-btn {{formData.gender === 1 ? 'selected' : ''}}"
+          bindtap="setGender"
+          data-value="1"
+        >
+          <text>👨</text> 男
+        </view>
+        <view 
+          class="gender-btn {{formData.gender === 2 ? 'selected' : ''}}"
+          bindtap="setGender"
+          data-value="2"
+        >
+          <text>👩</text> 女
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 运动偏好 -->
+  <view class="form-section">
+    <view class="section-title">运动偏好（可多选）</view>
+    <view class="sports-grid">
+      <view 
+        wx:for="{{sportsTypes}}" 
+        wx:key="value"
+        class="sport-option {{formData.sports_prefs.includes(item.value) ? 'selected' : ''}}"
+        style="{{formData.sports_prefs.includes(item.value) ? 'background:' + item.color + ';border-color:' + item.color : ''}}"
+        bindtap="toggleSport"
+        data-sport="{{item.value}}"
+      >
+        <text class="sport-icon">{{item.icon}}</text>
+        <text class="sport-name">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技能等级 -->
+  <view class="form-section">
+    <view class="section-title">技能水平</view>
+    <view class="skill-options">
+      <view 
+        wx:for="{{[1, 2, 3, 4, 5]}}" 
+        wx:key="*this"
+        class="skill-btn {{formData.skill_level === item ? 'selected' : ''}}"
+        bindtap="setSkillLevel"
+        data-value="{{item}}"
+      >
+        <text class="skill-stars">{{'★'.repeat(item)}}{{'☆'.repeat(5-item)}}</text>
+        <text class="skill-label">{{['', '入门', '初级', '中级', '高级', '专业'][item]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" bindtap="saveProfile">
+      保存修改
+    </button>
+  </view>
+</view>

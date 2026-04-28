@@ -1,0 +1,139 @@
+<view class="page">
+  <!-- 活动标题 -->
+  <view class="form-section">
+    <view class="form-label">活动标题</view>
+    <input 
+      class="form-input {{errors.title ? 'error' : ''}}"
+      placeholder="给你的活动起个名字"
+      value="{{formData.title}}"
+      data-field="title"
+      bindinput="onInput"
+    />
+    <text class="error-text" wx:if="{{errors.title}}">{{errors.title}}</text>
+  </view>
+
+  <!-- 运动类型 -->
+  <view class="form-section">
+    <view class="form-label">运动类型 <text class="required">*</text></view>
+    <view class="error-text" wx:if="{{errors.sport_type}}">{{errors.sport_type}}</view>
+    <view class="sports-grid">
+      <view 
+        wx:for="{{sportsTypes}}" 
+        wx:key="value"
+        class="sport-option {{formData.sport_type === item.value ? 'selected' : ''}}"
+        style="{{formData.sport_type === item.value ? 'border-color:' + item.color + ';background:' + item.color + '15;' : ''}}"
+        bindtap="selectSport"
+        data-sport="{{item.value}}"
+      >
+        <text class="sport-icon">{{item.icon}}</text>
+        <text class="sport-name">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期时间 -->
+  <view class="form-section">
+    <view class="form-label">活动时间 <text class="required">*</text></view>
+    <view class="datetime-row">
+      <picker mode="date" bindchange="onDateChange" value="{{formData.start_date}}">
+        <view class="date-picker {{errors.start_date ? 'error' : ''}}">
+          <text>{{formData.start_date || '选择日期'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+      <picker mode="time" bindchange="onTimeChange" value="{{formData.start_time}}">
+        <view class="time-picker {{errors.start_time ? 'error' : ''}}">
+          <text>{{formData.start_time || '选择时间'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 时长 -->
+  <view class="form-section">
+    <view class="form-label">活动时长</view>
+    <view class="options-row">
+      <view 
+        wx:for="{{[60, 90, 120, 180]}}" 
+        wx:key="*this"
+        class="option-btn {{formData.duration === item ? 'selected' : ''}}"
+        bindtap="setDuration"
+        data-value="{{item}}"
+      >{{item}}分钟</view>
+    </view>
+  </view>
+
+  <!-- 地点 -->
+  <view class="form-section">
+    <view class="form-label">活动地点</view>
+    <view class="location-picker" bindtap="chooseLocation">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{formData.location_name || '点击选择地点'}}</text>
+    </view>
+  </view>
+
+  <!-- 人数 -->
+  <view class="form-section">
+    <view class="form-label">参与人数上限</view>
+    <view class="options-row">
+      <view 
+        wx:for="{{[5, 10, 15, 20, 30]}}" 
+        wx:key="*this"
+        class="option-btn {{formData.max_participants === item ? 'selected' : ''}}"
+        bindtap="setParticipants"
+        data-value="{{item}}"
+      >{{item}}人</view>
+    </view>
+  </view>
+
+  <!-- 难度 -->
+  <view class="form-section">
+    <view class="form-label">活动难度</view>
+    <view class="options-row">
+      <view 
+        class="option-btn {{formData.difficulty === 1 ? 'selected' : ''}}"
+        bindtap="setDifficulty"
+        data-value="1"
+      >
+        <text>🟢</text> 简单
+      </view>
+      <view 
+        class="option-btn {{formData.difficulty === 2 ? 'selected' : ''}}"
+        bindtap="setDifficulty"
+        data-value="2"
+      >
+        <text>🟡</text> 中等
+      </view>
+      <view 
+        class="option-btn {{formData.difficulty === 3 ? 'selected' : ''}}"
+        bindtap="setDifficulty"
+        data-value="3"
+      >
+        <text>🔴</text> 困难
+      </view>
+    </view>
+  </view>
+
+  <!-- 描述 -->
+  <view class="form-section">
+    <view class="form-label">活动说明</view>
+    <textarea 
+      class="form-textarea"
+      placeholder="介绍一下活动内容、注意事项等..."
+      value="{{formData.description}}"
+      data-field="description"
+      bindinput="onInput"
+      maxlength="500"
+    />
+    <text class="char-count">{{formData.description.length || 0}}/500</text>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitActivity">
+      <text class="submit-icon">🚀</text>
+      发布活动
+    </button>
+  </view>
+</view>

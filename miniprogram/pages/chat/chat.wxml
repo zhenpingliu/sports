@@ -1,0 +1,47 @@
+<view class="page">
+  <!-- 消息列表 -->
+  <scroll-view 
+    class="message-list" 
+    scroll-y 
+    scroll-top="{{scrollTop}}"
+    bindscrolltoupper="loadMessages"
+  >
+    <view 
+      wx:for="{{messages}}" 
+      wx:key="id"
+      class="message-item {{item.sender_id === userId ? 'mine' : 'other'}}"
+    >
+      <image 
+        wx:if="{{item.sender_id !== userId}}" 
+        class="message-avatar" 
+        src="{{item.avatar}}" 
+        mode="aspectFill"
+      />
+      
+      <view class="message-content">
+        <view class="message-bubble">
+          <text>{{item.content}}</text>
+        </view>
+        <text class="message-time">{{formatTime(item.created_at)}}</text>
+      </view>
+    </view>
+
+    <view class="empty-messages" wx:if="{{messages.length === 0}}">
+      <text>还没有消息，开始聊天吧！</text>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-bar">
+    <input 
+      class="message-input" 
+      value="{{inputValue}}"
+      placeholder="输入消息..."
+      bindinput="onInput"
+      bindconfirm="sendMessage"
+    />
+    <button class="send-btn" bindtap="sendMessage">
+      <text>发送</text>
+    </button>
+  </view>
+</view>

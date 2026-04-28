@@ -1,0 +1,207 @@
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+  padding-bottom: 120rpx;
+}
+
+/* 头像 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx;
+  background: #fff;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 16rpx;
+}
+
+.avatar-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 80rpx;
+  border: 6rpx solid #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0 0 80rpx 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22rpx;
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #A0A0A0;
+}
+
+/* 表单区块 */
+.form-section {
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2D3436;
+  margin-bottom: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #636E72;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.form-input {
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+/* 性别选项 */
+.gender-options {
+  display: flex;
+  gap: 24rpx;
+}
+
+.gender-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #636E72;
+  border: 2rpx solid transparent;
+}
+
+.gender-btn.selected {
+  background: #FFF5F0;
+  color: #FF6B35;
+  border-color: #FF6B35;
+}
+
+/* 运动类型 */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.sport-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 8rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+}
+
+.sport-option.selected {
+  color: #fff;
+}
+
+.sport-icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.sport-name {
+  font-size: 20rpx;
+}
+
+/* 技能等级 */
+.skill-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.skill-btn {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #F7F9FC;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+}
+
+.skill-btn.selected {
+  background: #FFF5F0;
+  border-color: #FF6B35;
+}
+
+.skill-stars {
+  font-size: 28rpx;
+  color: #FFD700;
+  margin-right: 16rpx;
+}
+
+.skill-label {
+  font-size: 26rpx;
+  color: #636E72;
+}
+
+.skill-btn.selected .skill-label {
+  color: #FF6B35;
+}
+
+/* 保存按钮 */
+.save-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.save-btn {
+  height: 88rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8F6B);
+  border-radius: 44rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.4);
+}
+
+.save-btn::after {
+  border: none;
+}
